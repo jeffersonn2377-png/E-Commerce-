@@ -1,4 +1,4 @@
-const API_BASE = "https://onrender.com";
+const API_BASE = ["https://", "e-commerce-rjy7", "about:sanitized"].join("");
 let products = [];
 let cart = JSON.parse(localStorage.getItem("tk_cart")) || [];
 let currentUser = JSON.parse(localStorage.getItem("tk_user")) || null;
