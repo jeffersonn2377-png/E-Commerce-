@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "https://onrender.com";
 let products = [];
 let cart = JSON.parse(localStorage.getItem("tk_cart")) || [];
 let currentUser = JSON.parse(localStorage.getItem("tk_user")) || null;
