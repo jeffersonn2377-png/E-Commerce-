@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JKart — E-Commerce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- AUTHENTICATION SCREEN -->
+  <section id="authSection" class="auth-container">
+    <div class="auth-card">
+      <h1 class="brand-logo">JKart 🛒</h1>
+<p class="auth-sub">Sign in to access your store dashboard & orders</p>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <input type="email" id="loginEmail" placeholder="Email Address" required />
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="submit" class="primary-btn">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <input type="text" id="regName" placeholder="Full Name" required />
+        <input type="email" id="regEmail" placeholder="Email Address" required />
+        <input type="password" id="regPassword" placeholder="Create Password" required />
+        <input type="text" id="regAddress" placeholder="Delivery City / Address" required />
+        <button type="submit" class="primary-btn">Create Account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN E-COMMERCE APP SHELL -->
+  <div id="appShell" class="hidden">
+    <header class="navbar">
+      <div class="nav-brand">JKart 🛒</div>
+      <nav class="nav-links" id="navLinks">
+        <button onclick="showView('dashboardView')" class="nav-btn active" data-view="dashboardView">Dashboard</button>
+        <button onclick="showView('productsView')" class="nav-btn" data-view="productsView">Products</button>
+        <button onclick="showView('cartView')" class="nav-btn" data-view="cartView">Cart (<span id="cartCount">0</span>)</button>
+        <button onclick="showView('ordersView')" class="nav-btn" data-view="ordersView">Orders</button>
+        <button onclick="showView('profileView')" class="nav-btn" data-view="profileView">Profile</button>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="dashboardView" class="view-section">
+        <h2 id="dashWelcome">Welcome back!</h2>
+        <p class="subtitle">Here is your store activity and quick overview.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Total Orders</span>
+            <h3 id="kpiOrders">0</h3>
+          </div>
+          <div class="kpi-card">
+            <span>Items in Cart</span>
+            <h3 id="kpiCart">0</h3>
+          </div>
+          <div class="kpi-card">
+            <span>Total Spent</span>
+            <h3 id="kpiSpent">₹0</h3>
+          </div>
+        </div>
+
+        <div class="banner-box">
+          <h3>Weekend Tech Sale Live!</h3>
+          <p>Explore audio, wearables, and laptop accessories with instant checkout.</p>
+          <button class="primary-btn" style="width: auto; margin-top: 12px;" onclick="showView('productsView')">Browse Products →</button>
+        </div>
+      </section>
+
+      <!-- 2. PRODUCTS VIEW -->
+      <section id="productsView" class="view-section hidden">
+        <div class="section-header">
+          <h2>All Products</h2>
+          <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search products..." oninput="renderProducts()" />
+            <select id="categoryFilter" onchange="renderProducts()">
+              <option value="All">All Categories</option>
+              <option value="Audio">Audio</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Wearables">Wearables</option>
+              <option value="Power">Power</option>
+            </select>
+          </div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <!-- 3. CART VIEW -->
+      <section id="cartView" class="view-section hidden">
+        <h2>Your Shopping Cart</h2>
+        <div id="cartContainer" class="cart-layout"></div>
+      </section>
+
+      <!-- 4. ORDERS VIEW -->
+      <section id="ordersView" class="view-section hidden">
+        <h2>Order History</h2>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+
+      <!-- 5. PROFILE VIEW -->
+      <section id="profileView" class="view-section hidden">
+        <h2>Account Profile</h2>
+        <form class="profile-card" onsubmit="updateProfile(event)">
+          <label>Full Name</label>
+          <input type="text" id="profName" required />
+          <label>Email Address (Read-only)</label>
+          <input type="email" id="profEmail" readonly style="background: #e5e7eb;" />
+          <label>Default Delivery Address</label>
+          <input type="text" id="profAddress" required />
+          <button type="submit" class="primary-btn">Save Profile Changes</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
